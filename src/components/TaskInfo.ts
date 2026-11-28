@@ -7,26 +7,36 @@ interface TaskInfoAttrs {
   onDelete: () => void
 }
 
-export const TaskInfo: m.ClosureComponent<TaskInfoAttrs> = () => {
-  return {
-    view: ({ attrs: { task, onClose, onDelete } }) => {
-      return m('div', { class: 'task-info' },
-        m('div', { class: 'task-info-btn-row' },
-          m('button', {
-            class: 'close-task-info-btn',
-            onclick: onClose,
-            ariaLabel: 'Close ToDo info',
-          }, 'X'),
-        ),
-        m('div', { class: 'task-info-content' },
-          m('span', task.title),
-          m('span', task.getDateString()),
-          m('span', task.getWordCountInfo()),
-        ),
-        m('div', { class: 'task-info-btn-row' },
-          m('button', { onclick: onDelete }, 'Delete'),
-        ),
-      )
-    },
+export class TaskInfo implements m.ClassComponent<TaskInfoAttrs> {
+  view ({ attrs: { task, onClose, onDelete } }: m.CVnode<TaskInfoAttrs>): m.Children {
+    return m('div', { class: 'task-info' },
+      this.#displayCloseBtn(onClose),
+      this.#displayInfoContent(task),
+      this.#displayBtnRow(onDelete),
+    )
+  }
+
+  #displayCloseBtn (onClose: () => void) {
+    return m('div', { class: 'task-info-btn-row' },
+      m('button', {
+        class: 'close-task-info-btn',
+        onclick: onClose,
+        ariaLabel: 'Close ToDo info',
+      }, 'X'),
+    )
+  }
+
+  #displayInfoContent (task: TaskModel) {
+    return m('div', { class: 'task-info-content' },
+      m('span', task.title),
+      m('span', task.getDateString()),
+      m('span', task.getWordCountInfo()),
+    )
+  }
+
+  #displayBtnRow (onDelete: () => void) {
+    return m('div', { class: 'task-info-btn-row' },
+      m('button', { onclick: onDelete }, 'Delete'),
+    )
   }
 }
