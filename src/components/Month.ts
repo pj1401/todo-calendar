@@ -28,7 +28,8 @@ export class Month implements m.ClassComponent<MonthAttrs> {
   }
 
   /**
-   * Determine if the day starts the month. Returns the value for grid-column-start if the day starts the month.
+   * Determine if the day starts the month. Returns the value for grid-column-start if the day starts the month,
+   * otherwise returns undefined.
    * @param {number} index The index of the day element.
    * @param {number} startColumn The value for grid-column-start.
    * @returns {number | undefined} The startColumn value if the day is the month start day.
@@ -45,14 +46,14 @@ export class Month implements m.ClassComponent<MonthAttrs> {
 
   #displayDays ({ tasks, year, month, actions, info }: MonthAttrs) {
     const days = getMonthDays(year, month)
-    return days.map((day, i) => this.#displayDay(day, i, { tasks, year, month, actions, info }))
+    const startColumn = this.#getStartColumn(year, month)
+    return days.map((day, i) => this.#displayDay(day, this.isStartDay(i, startColumn), { tasks, year, month, actions, info }))
   }
 
-  #displayDay (day: number, i: number, { tasks, year, month, actions, info }: MonthAttrs) {
-    const startColumn = this.#getStartColumn(year, month)
+  #displayDay (day: number, isStartDay: number | undefined, { tasks, year, month, actions, info }: MonthAttrs) {
     return m(Day, {
       day,
-      startColumn: this.isStartDay(i, startColumn),
+      startColumn: isStartDay,
       tasks: tasks.filter((task) => task.isOnDay(year, month, day)),
       actions,
       info,

@@ -12,23 +12,29 @@ interface DayAttrs {
   info: InfoPanel
 }
 
-export const Day: m.ClosureComponent<DayAttrs> = () => {
-  return {
-    view: ({ attrs: { day, startColumn, tasks, actions, info } }) => {
-      return m('div', {
-        class: 'day',
-        style: startColumn ? { gridColumnStart: startColumn } : undefined,
-      },
-      m('span', day),
-      tasks.map((task) =>
-        m(Task, {
-          key: task.id,
-          task,
-          actions,
-          info,
-        }),
-      ),
-      )
+export class Day implements m.ClassComponent<DayAttrs> {
+  view ({ attrs: { day, startColumn, tasks, actions, info } }: m.CVnode<DayAttrs>): m.Children {
+    return m('div', {
+      class: 'day',
+      style: startColumn ? { gridColumnStart: startColumn } : undefined,
     },
+    this.#displayDay(day),
+    this.#displayTasks(tasks, actions, info),
+    )
+  }
+
+  #displayDay (day: number) {
+    return m('span', day)
+  }
+
+  #displayTasks (tasks: TaskModel[], actions: TaskActions, info: InfoPanel) {
+    return tasks.map((task) =>
+      m(Task, {
+        key: task.id,
+        task,
+        actions,
+        info,
+      }),
+    )
   }
 }
