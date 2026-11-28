@@ -13,23 +13,35 @@ export class TaskForm implements m.ClassComponent<TaskFormAttrs> {
    */
   view ({ attrs: { onAdd } }: m.CVnode<TaskFormAttrs>): m.Children {
     return m('div', { class: 'task-form' },
-      m('input', { type: 'text', id: 'new-todo', placeholder: 'New ToDo', value: ToDo.task,
-        oninput: (event: InputEvent) => {
-          // TypeScript requires that the type of event.target is known.
-          const value = (event.target as HTMLInputElement).value
-
-          ToDo.setTask(value)
-        } }),
-      m('input', { type: 'date', id: 'new-todo-date', value: ToDo.date,
-        oninput: (event: InputEvent) => {
-          const value = (event.target as HTMLInputElement).value
-          ToDo.setDate(value)
-        } }),
-      m('button', { type: 'button', id: 'new-todo-done-btn', disabled: !ToDo.canSubmit(),
-        onclick: async () => {
-          await onAdd(ToDo.task, ToDo.date)
-          ToDo.reset()
-        } }, 'Done'),
+      this.#displayTitleInput(),
+      this.#displayDateInput(),
+      this.#displaySubmitButton(onAdd),
     )
+  }
+
+  #displayTitleInput () {
+    return m('input', { type: 'text', id: 'new-todo', placeholder: 'New ToDo', value: ToDo.task,
+      oninput: (event: InputEvent) => {
+        // TypeScript requires that the type of event.target is known.
+        const value = (event.target as HTMLInputElement).value
+
+        ToDo.setTask(value)
+      } })
+  }
+
+  #displayDateInput () {
+    return m('input', { type: 'date', id: 'new-todo-date', value: ToDo.date,
+      oninput: (event: InputEvent) => {
+        const value = (event.target as HTMLInputElement).value
+        ToDo.setDate(value)
+      } })
+  }
+
+  #displaySubmitButton (onAdd: (title: string, date: string) => void | Promise<void>) {
+    return m('button', { type: 'button', id: 'new-todo-done-btn', disabled: !ToDo.canSubmit(),
+      onclick: async () => {
+        await onAdd(ToDo.task, ToDo.date)
+        ToDo.reset()
+      } }, 'Done')
   }
 }
