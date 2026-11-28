@@ -7,16 +7,22 @@ interface ModalAttrs {
   onCancel: () => void
 }
 
-export const Modal: m.ClosureComponent<ModalAttrs> = () => {
-  return {
-    view: ({ attrs: { message, confirmBtnText, onConfirm, onCancel } }) => {
-      return m('div', { class: 'modal' },
-        m('span', message),
-        m('div',
-          m('button', { onclick: onConfirm }, confirmBtnText),
-          m('button', { onclick: onCancel }, 'Cancel'),
-        ),
-      )
-    },
+export class Modal implements m.ClassComponent<ModalAttrs> {
+  view ({ attrs: { message, confirmBtnText, onConfirm, onCancel } }: m.CVnode<ModalAttrs>): m.Children {
+    return m('div', { class: 'modal' },
+      this.#displayMessage(message),
+      this.#displayBtnRow(confirmBtnText, onConfirm, onCancel),
+    )
+  }
+
+  #displayMessage (message: string) {
+    return m('span', message)
+  }
+
+  #displayBtnRow (confirmBtnText: string, onConfirm: () => void, onCancel: () => void) {
+    return m('div',
+      m('button', { onclick: onConfirm }, confirmBtnText),
+      m('button', { onclick: onCancel }, 'Cancel'),
+    )
   }
 }
