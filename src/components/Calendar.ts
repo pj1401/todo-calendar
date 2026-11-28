@@ -1,9 +1,6 @@
 import m from 'mithril'
-import { Month } from './Month.js'
-import { Header } from './Header.js'
+import { Header, Month, MonthSelector, YearSelector } from './index.js'
 import TaskModel from '../models/TaskModel.js'
-import { MonthSelector } from './MonthSelector.js'
-import { YearSelector } from './YearSelector.js'
 import { InfoPanel } from '../models/Info.js'
 import { TaskActions } from '../types/taskActions.js'
 

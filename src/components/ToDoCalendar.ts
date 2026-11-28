@@ -1,10 +1,7 @@
 import m from 'mithril'
 import '../css/ToDoCalendar.css'
-import { TaskForm } from './TaskForm.js'
-import { Calendar } from './Calendar.js'
-import { Task } from './Task.js'
+import { Calendar, Modal, Task, TaskForm } from './index.js'
 import { TaskRepository } from '../models/TaskRepository.js'
-import { Modal } from './Modal.js'
 import Info from '../models/Info.js'
 import TaskModel from '../models/TaskModel.js'
 
