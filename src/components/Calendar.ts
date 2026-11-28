@@ -21,32 +21,6 @@ export class Calendar implements m.ClassComponent<CalendarAttrs> {
   get year (): number { return this.#year }
   get month (): number { return this.#month }
 
-  view ({ attrs: { tasks, actions, info }}: m.CVnode<CalendarAttrs>): m.Children {
-    /**
-     * Handler for updating the Month view.
-     * @param {number} newYear The new value of year.
-     * @param {number} newMonth The new value of month.
-     */
-    const changeDate = (newYear: number, newMonth: number) => {
-      this.setDate(newYear, newMonth)
-      info.close()
-    }
-    return m('div', { class: 'calendar' },
-      m('div', { class: 'selectors' },
-        m(MonthSelector, { month: this.month, onChange: (newMonth) => changeDate(this.year, newMonth) }),
-        m(YearSelector, { year: this.year, onChange: (newYear) => changeDate(newYear, this.month) }),
-      ),
-      m(Header),
-      m(Month, {
-        tasks,
-        year: this.year,
-        month: this.month,
-        actions,
-        info,
-      }),
-    )
-  }
-
   /**
    * Set new values for year and month.
    * @param {number} newYear The new value of year.
@@ -58,5 +32,48 @@ export class Calendar implements m.ClassComponent<CalendarAttrs> {
     const newDate = new Date(newYear, newMonth, 1)
     this.#year = newDate.getFullYear()
     this.#month = newDate.getMonth()
+  }
+
+  /**
+   * Called when the component is rendered.
+   * @param {m.CVnode<CalendarAttrs>} vnode input vnode.
+   * @returns {m.Children} Child vnodes.
+   */
+  view ({ attrs: { tasks, actions, info }}: m.CVnode<CalendarAttrs>): m.Children {
+    return m('div', { class: 'calendar' },
+      this.#displayDateSelectors(info),
+      this.#displayHeader(),
+      this.#displayMonth({ tasks, actions, info }),
+    )
+  }
+
+  #displayDateSelectors (info: InfoPanel) {
+    /**
+     * Handler for updating the Month view.
+     * @param {number} newYear The new value of year.
+     * @param {number} newMonth The new value of month.
+     */
+    const changeDate = (newYear: number, newMonth: number) => {
+      this.setDate(newYear, newMonth)
+      info.close()
+    }
+    return m('div', { class: 'selectors' },
+      m(MonthSelector, { month: this.month, onChange: (newMonth) => changeDate(this.year, newMonth) }),
+      m(YearSelector, { year: this.year, onChange: (newYear) => changeDate(newYear, this.month) }),
+    )
+  }
+
+  #displayHeader () {
+    return m(Header)
+  }
+
+  #displayMonth ({ tasks, actions, info }: CalendarAttrs) {
+    return m(Month, {
+      tasks,
+      year: this.year,
+      month: this.month,
+      actions,
+      info,
+    })
   }
 }
