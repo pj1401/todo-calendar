@@ -21,14 +21,14 @@ export class Month implements m.ClassComponent<MonthAttrs> {
    * @param {number} month The number representing the month. Zero-based, 0 represents January.
    * @returns {number} The value for grid-column-start
    */
-  getStartColumn = (year: number, month: number): number => {
+  #getStartColumn = (year: number, month: number): number => {
     // Add 1 to get the correct grid-column-start value.
     // The value should not be 0 for the grid to display correctly.
     return convertWeekdayMondayStart(getFirstDayOfMonth(year, month)) + 1
   }
 
   /**
-   * Determine if the day starts the month. Returns the value for gird-column-start if the day starts the month.
+   * Determine if the day starts the month. Returns the value for grid-column-start if the day starts the month.
    * @param {number} index The index of the day element.
    * @param {number} startColumn The value for grid-column-start.
    * @returns {number | undefined} The startColumn value if the day is the month start day.
@@ -38,16 +38,24 @@ export class Month implements m.ClassComponent<MonthAttrs> {
   }
 
   view ({ attrs: { tasks, year, month, actions, info } }: m.CVnode<MonthAttrs>): m.Children {
-    const days = getMonthDays(year, month)
-    const startColumn = this.getStartColumn(year, month)
     return m('div', { class: 'month' },
-      days.map((day, i) => m(Day, {
-        day,
-        startColumn: this.isStartDay(i, startColumn),
-        tasks: tasks.filter((task) => task.isOnDay(year, month, day)),
-        actions,
-        info,
-      })),
+      this.#displayDays({ tasks, year, month, actions, info }),
     )
+  }
+
+  #displayDays ({ tasks, year, month, actions, info }: MonthAttrs) {
+    const days = getMonthDays(year, month)
+    return days.map((day, i) => this.#displayDay(day, i, { tasks, year, month, actions, info }))
+  }
+
+  #displayDay (day: number, i: number, { tasks, year, month, actions, info }: MonthAttrs) {
+    const startColumn = this.#getStartColumn(year, month)
+    return m(Day, {
+      day,
+      startColumn: this.isStartDay(i, startColumn),
+      tasks: tasks.filter((task) => task.isOnDay(year, month, day)),
+      actions,
+      info,
+    })
   }
 }
