@@ -6,14 +6,29 @@ interface MonthSelectorAttrs {
   onChange: (month: number) => void
 }
 
-export const MonthSelector: m.ClosureComponent<MonthSelectorAttrs> = () => {
-  return {
-    view: ({ attrs: { month, onChange } }) => {
-      return m('div', { class: 'month-selector' },
-        m('button', { onclick: () => onChange(month - 1), ariaLabel: 'Previous month' }, '<'),
-        m('span', `${months[month]}`),
-        m('button', { onclick: () => onChange(month + 1), ariaLabel: 'Next month' }, '>'),
-      )
-    },
+export class MonthSelector implements m.ClassComponent<MonthSelectorAttrs> {
+  /**
+   * Called when the component is rendered.
+   * @param {m.CVnode<MonthSelectorAttrs>} vnode input vnode.
+   * @returns {m.Children} Child vnodes.
+   */
+  view ({ attrs: { month, onChange } }: m.CVnode<MonthSelectorAttrs>): m.Children {
+    return m('div', { class: 'month-selector' },
+      this.#displayPreviousBtn({ month, onChange }),
+      this.#displayMonth(month),
+      this.#displayNextBtn({ month, onChange }),
+    )
+  }
+
+  #displayPreviousBtn ({ month, onChange }: MonthSelectorAttrs) {
+    return m('button', { onclick: () => onChange(month - 1), ariaLabel: 'Previous month' }, '<')
+  }
+
+  #displayMonth (month: number) {
+    return m('span', `${months[month]}`)
+  }
+
+  #displayNextBtn ({ month, onChange }: MonthSelectorAttrs) {
+    return m('button', { onclick: () => onChange(month + 1), ariaLabel: 'Next month' }, '>')
   }
 }

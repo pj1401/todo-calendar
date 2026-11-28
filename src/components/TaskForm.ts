@@ -15,7 +15,7 @@ export class TaskForm implements m.ClassComponent<TaskFormAttrs> {
     return m('div', { class: 'task-form' },
       this.#displayTitleInput(),
       this.#displayDateInput(),
-      this.#displaySubmitButton(onAdd),
+      this.#displaySubmitBtn(onAdd),
     )
   }
 
@@ -37,7 +37,7 @@ export class TaskForm implements m.ClassComponent<TaskFormAttrs> {
       } })
   }
 
-  #displaySubmitButton (onAdd: (title: string, date: string) => void | Promise<void>) {
+  #displaySubmitBtn (onAdd: (title: string, date: string) => void | Promise<void>) {
     return m('button', { type: 'button', id: 'new-todo-done-btn', disabled: !ToDo.canSubmit(),
       onclick: async () => {
         await onAdd(ToDo.task, ToDo.date)

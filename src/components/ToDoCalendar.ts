@@ -26,7 +26,7 @@ export class ToDoCalendar implements m.ClassComponent<ToDoCalendarAttrs> {
       this.#displayTaskForm(store.add),
       this.#displayCalendar(store),
       this.#displayUndatedTasks(store),
-      this.#displayDeleteButton(),
+      this.#displayDeleteBtn(),
       this.#displayDeleteModal(store.deleteAll),
     )
   }
@@ -64,7 +64,7 @@ export class ToDoCalendar implements m.ClassComponent<ToDoCalendarAttrs> {
     return tasks.filter((task) => !task.dateIsNotEmpty())
   }
 
-  #displayDeleteButton () {
+  #displayDeleteBtn () {
     return !this.#showDeleteModal && m('button', {
       onclick: () => { this.#showDeleteModal = true },
     }, 'Delete All')
