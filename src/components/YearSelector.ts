@@ -2,7 +2,7 @@ import m from 'mithril'
 
 interface YearSelectorAttrs {
   year: number
-  onChange: (month: number) => void
+  onChange: (year: number) => void
 }
 
 export class YearSelector implements m.ClassComponent<YearSelectorAttrs> {
@@ -12,7 +12,7 @@ export class YearSelector implements m.ClassComponent<YearSelectorAttrs> {
    * @returns {m.Children} Child vnodes.
    */
   view ({ attrs: { year, onChange } }: m.CVnode<YearSelectorAttrs>): m.Children {
-    return m('div', { class: 'month-selector' },
+    return m('div', { class: 'year-selector' },
       this.#displayPreviousBtn({ year, onChange }),
       this.#displayYear(year),
       this.#displayNextBtn({ year, onChange }),
