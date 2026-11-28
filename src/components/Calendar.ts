@@ -13,50 +13,50 @@ interface CalendarAttrs {
   info: InfoPanel
 }
 
-export const Calendar: m.ClosureComponent<CalendarAttrs> = () => {
-  const now = new Date()
-  let year = now.getFullYear()
-  let month = now.getMonth()
+export class Calendar implements m.ClassComponent<CalendarAttrs> {
+  #now = new Date()
+  #year = this.#now.getFullYear()
+  #month = this.#now.getMonth()
+
+  get year (): number { return this.#year }
+  get month (): number { return this.#month }
+
+  view ({ attrs: { tasks, actions, info }}: m.CVnode<CalendarAttrs>): m.Children {
+    /**
+     * Handler for updating the Month view.
+     * @param {number} newYear The new value of year.
+     * @param {number} newMonth The new value of month.
+     */
+    const changeDate = (newYear: number, newMonth: number) => {
+      this.setDate(newYear, newMonth)
+      info.close()
+    }
+    return m('div', { class: 'calendar' },
+      m('div', { class: 'selectors' },
+        m(MonthSelector, { month: this.month, onChange: (newMonth) => changeDate(this.year, newMonth) }),
+        m(YearSelector, { year: this.year, onChange: (newYear) => changeDate(newYear, this.month) }),
+      ),
+      m(Header),
+      m(Month, {
+        tasks,
+        year: this.year,
+        month: this.month,
+        actions,
+        info,
+      }),
+    )
+  }
 
   /**
    * Set new values for year and month.
    * @param {number} newYear The new value of year.
    * @param {number} newMonth The new value of month.
    */
-  const setDate = (newYear: number, newMonth: number) => {
+  setDate = (newYear: number, newMonth: number) => {
     // Use Date constructor to normalise out-of-range values.
     // Month indexes outside of range 0-11 changes the year value.
     const newDate = new Date(newYear, newMonth, 1)
-    year = newDate.getFullYear()
-    month = newDate.getMonth()
-  }
-
-  return {
-    view: ({ attrs: { tasks, actions, info }}) => {
-      /**
-       * Handler for updating the Month view.
-       * @param {number} newYear The new value of year.
-       * @param {number} newMonth The new value of month.
-       */
-      const changeDate = (newYear: number, newMonth: number) => {
-        setDate(newYear, newMonth)
-        info.close()
-      }
-
-      return m('div', { class: 'calendar' },
-        m('div', { class: 'selectors' },
-          m(MonthSelector, { month, onChange: (newMonth) => changeDate(year, newMonth) }),
-          m(YearSelector, { year, onChange: (newYear) => changeDate(newYear, month) }),
-        ),
-        m(Header),
-        m(Month, {
-          tasks,
-          year,
-          month,
-          actions,
-          info,
-        }),
-      )
-    },
+    this.#year = newDate.getFullYear()
+    this.#month = newDate.getMonth()
   }
 }
