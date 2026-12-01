@@ -16,7 +16,8 @@
     font-size: 1rem;
     text-align: center;
     box-shadow: 0 0.1em 0.1em #02264F;
-    transition: background 250ms ease-in-out, 
+    transition: background 250ms ease-in-out,
+                box-shadow 250ms ease-in-out, 
                   transform 150ms ease;
   }
 
@@ -33,6 +34,18 @@
 
   button:active {
       transform: scale(0.99);
+  }
+
+  button:disabled,
+  button:disabled:hover,
+  button:disabled:focus,
+  button:disabled:active {
+    background: #CCC;
+    box-shadow: none;
+    cursor: auto;
+    outline: initial;
+    outline-offset: initial;
+    transform: none;
   }
 
   .month, .header {

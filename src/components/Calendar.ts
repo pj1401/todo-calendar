@@ -1,10 +1,7 @@
 import m from 'mithril'
-import { Month } from './Month.js'
-import { Header } from './Header.js'
+import { Header, Month, MonthSelector, YearSelector } from './index.js'
 import TaskModel from '../models/TaskModel.js'
-import { MonthSelector } from './MonthSelector.js'
-import { YearSelector } from './YearSelector.js'
-import { InfoPanel } from '../types/info.js'
+import { InfoPanel } from '../models/Info.js'
 import { TaskActions } from '../types/taskActions.js'
 
 interface CalendarAttrs {
@@ -13,50 +10,67 @@ interface CalendarAttrs {
   info: InfoPanel
 }
 
-export const Calendar: m.ClosureComponent<CalendarAttrs> = () => {
-  const now = new Date()
-  let year = now.getFullYear()
-  let month = now.getMonth()
+export class Calendar implements m.ClassComponent<CalendarAttrs> {
+  #now = new Date()
+  #year = this.#now.getFullYear()
+  #month = this.#now.getMonth()
+
+  get year (): number { return this.#year }
+  get month (): number { return this.#month }
 
   /**
    * Set new values for year and month.
    * @param {number} newYear The new value of year.
    * @param {number} newMonth The new value of month.
    */
-  const setDate = (newYear: number, newMonth: number) => {
+  setDate = (newYear: number, newMonth: number) => {
     // Use Date constructor to normalise out-of-range values.
     // Month indexes outside of range 0-11 changes the year value.
     const newDate = new Date(newYear, newMonth, 1)
-    year = newDate.getFullYear()
-    month = newDate.getMonth()
+    this.#year = newDate.getFullYear()
+    this.#month = newDate.getMonth()
   }
 
-  return {
-    view: ({ attrs: { tasks, actions, info }}) => {
-      /**
-       * Handler for updating the Month view.
-       * @param {number} newYear The new value of year.
-       * @param {number} newMonth The new value of month.
-       */
-      const changeDate = (newYear: number, newMonth: number) => {
-        setDate(newYear, newMonth)
-        info.close()
-      }
+  /**
+   * Called when the component is rendered.
+   * @param {m.CVnode<CalendarAttrs>} vnode input vnode.
+   * @returns {m.Children} Child vnodes.
+   */
+  view ({ attrs: { tasks, actions, info }}: m.CVnode<CalendarAttrs>): m.Children {
+    return m('div', { class: 'calendar' },
+      this.#displayDateSelectors(info),
+      this.#displayHeader(),
+      this.#displayMonth({ tasks, actions, info }),
+    )
+  }
 
-      return m('div', { class: 'calendar' },
-        m('div', { class: 'selectors' },
-          m(MonthSelector, { month, onChange: (newMonth) => changeDate(year, newMonth) }),
-          m(YearSelector, { year, onChange: (newYear) => changeDate(newYear, month) }),
-        ),
-        m(Header),
-        m(Month, {
-          tasks,
-          year,
-          month,
-          actions,
-          info,
-        }),
-      )
-    },
+  #displayDateSelectors (info: InfoPanel) {
+    /**
+     * Handler for updating the Month view.
+     * @param {number} newYear The new value of year.
+     * @param {number} newMonth The new value of month.
+     */
+    const changeDate = (newYear: number, newMonth: number) => {
+      this.setDate(newYear, newMonth)
+      info.close()
+    }
+    return m('div', { class: 'selectors' },
+      m(MonthSelector, { month: this.month, onChange: (newMonth) => changeDate(this.year, newMonth) }),
+      m(YearSelector, { year: this.year, onChange: (newYear) => changeDate(newYear, this.month) }),
+    )
+  }
+
+  #displayHeader () {
+    return m(Header)
+  }
+
+  #displayMonth ({ tasks, actions, info }: CalendarAttrs) {
+    return m(Month, {
+      tasks,
+      year: this.year,
+      month: this.month,
+      actions,
+      info,
+    })
   }
 }

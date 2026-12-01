@@ -1,12 +1,17 @@
 import m from 'mithril'
-import { weekdays } from '../util/calendar.js'
+import { DateUtil } from '@pj1401/date-utils'
 
-export const Header = () => {
-  return {
-    view: () => {
-      return m('div', { class: 'header' },
-        weekdays.map((weekday) => m('span', weekday.slice(0, 3))),
-      )
-    },
+export class Header implements m.ClassComponent {
+  #dateUtil = new DateUtil()
+  #daysOfWeek = this.#dateUtil.getDayOfWeekNames('en-GB', 'short')
+
+  view () {
+    return m('div', { class: 'header' },
+      this.#displayWeekdays(),
+    )
+  }
+
+  #displayWeekdays () {
+    return this.#daysOfWeek.map((day) => m('span', day))
   }
 }
