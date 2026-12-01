@@ -1,7 +1,6 @@
 import m from 'mithril'
-import { getFirstDayOfMonth, getMonthDays } from '@pj1401/date-utils'
+import { DateUtil, getFirstDayOfMonth, getMonthDays } from '@pj1401/date-utils'
 import { Day } from './index.js'
-import { convertWeekdayMondayStart } from '../util/calendar.js'
 import TaskModel from '../models/TaskModel.js'
 import { TaskActions } from '../types/taskActions.js'
 import { InfoPanel } from '../models/Info.js'
@@ -15,6 +14,8 @@ interface MonthAttrs {
 }
 
 export class Month implements m.ClassComponent<MonthAttrs> {
+  #dateUtil = new DateUtil()
+
   /**
    * Get the grid-column-start value for the Month view. Monday is the start of the week.
    * @param {number} year The year the month is in.
@@ -24,7 +25,7 @@ export class Month implements m.ClassComponent<MonthAttrs> {
   #getStartColumn = (year: number, month: number): number => {
     // Add 1 to get the correct grid-column-start value.
     // The value should not be 0 for the grid to display correctly.
-    return convertWeekdayMondayStart(getFirstDayOfMonth(year, month)) + 1
+    return this.#dateUtil.toMondayBasedDayOfWeek(getFirstDayOfMonth(year, month)) + 1
   }
 
   /**

@@ -1,5 +1,5 @@
 import m from 'mithril'
-import { months } from '../util/calendar.js'
+import { DateUtil } from '@pj1401/date-utils'
 
 interface MonthSelectorAttrs {
   month: number
@@ -7,6 +7,9 @@ interface MonthSelectorAttrs {
 }
 
 export class MonthSelector implements m.ClassComponent<MonthSelectorAttrs> {
+  #dateUtil = new DateUtil()
+  #months = this.#dateUtil.getMonthNames('en-GB')
+
   /**
    * Called when the component is rendered.
    * @param {m.CVnode<MonthSelectorAttrs>} vnode input vnode.
@@ -25,7 +28,7 @@ export class MonthSelector implements m.ClassComponent<MonthSelectorAttrs> {
   }
 
   #displayMonth (month: number) {
-    return m('span', `${months[month]}`)
+    return m('span', `${this.#months[month]}`)
   }
 
   #displayNextBtn ({ month, onChange }: MonthSelectorAttrs) {
