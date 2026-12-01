@@ -1,5 +1,4 @@
 import { DateUtil } from '@pj1401/date-utils'
-import { convertWeekdayMondayStart, months, weekdays } from '../util/calendar.js'
 import { TextCounter } from 'glyphalyze'
 
 const dateUtil = new DateUtil()
@@ -74,21 +73,18 @@ export default class TaskModel implements TaskItem {
   }
 
   /**
-   * Returns a string with the number of days left for a task. If the date is empty an empty string is returned.
-   * @returns {string} The string with the days left.
+   * Returns a string with the formatted date and the number of days left for a task. If the date is empty an empty string is returned.
+   * @returns {string} The formatted date string with the days left.
    */
   getDateString (): string {
     const date = new Date(`${this.#date}T00:00:00`)
     let dateString = ''
     if (this.dateIsNotEmpty()) {
+      const dateTimeFormat = new Intl.DateTimeFormat('en-GB', { weekday: 'long', month: 'long', day: 'numeric'})
       const timeDistance = this.#getDaysFromNow(date)
-      dateString = `${this.#formatDateString(date)}, ${timeDistance}`
+      dateString = `${dateTimeFormat.format(date)}, ${timeDistance}`
     }
     return dateString
-  }
-
-  #formatDateString (date: Date): string {
-    return `${weekdays[convertWeekdayMondayStart(date.getDay())]}, ${date.getDate()} ${months[date.getMonth()]}`
   }
 
   /**
