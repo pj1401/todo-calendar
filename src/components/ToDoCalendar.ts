@@ -6,6 +6,9 @@ import Info from '../models/Info.js'
 import TaskModel from '../models/TaskModel.js'
 
 interface ToDoCalendarAttrs {
+  /**
+   * A data-access object that implements the TaskRepository interface.
+   */
   store: TaskRepository
 }
 
@@ -69,7 +72,7 @@ export class ToDoCalendar implements m.ClassComponent<ToDoCalendarAttrs> {
 
   #displayDeleteModal (deleteAll: TaskRepository['deleteAll']) {
     return this.#showDeleteModal && m(Modal, {
-      message: 'Delete all tasks?',
+      message: 'Delete all ToDos?',
       confirmBtnText: 'Delete All',
       onConfirm: () => {
         deleteAll()

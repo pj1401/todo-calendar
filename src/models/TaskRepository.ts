@@ -1,5 +1,8 @@
 import TaskModel from './TaskModel.js'
 
+/**
+ * Data-access interface.
+ */
 export interface TaskRepository {
   readonly tasks: TaskModel[]
   // Use Promise<void> to enable async storage.
