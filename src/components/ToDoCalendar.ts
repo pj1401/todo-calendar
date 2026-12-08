@@ -7,7 +7,7 @@ import TaskModel from '../models/TaskModel.js'
 
 interface ToDoCalendarAttrs {
   /**
-   * An object that implements the TaskRepository interface.
+   * A data-access object that implements the TaskRepository interface.
    */
   store: TaskRepository
 }
