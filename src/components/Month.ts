@@ -16,26 +16,13 @@ interface MonthAttrs {
 export class Month implements m.ClassComponent<MonthAttrs> {
   #dateUtil = new DateUtil()
 
-  /**
-   * Get the grid-column-start value for the Month view. Monday is the start of the week.
-   * @param {number} year The year the month is in.
-   * @param {number} month The number representing the month. Zero-based, 0 represents January.
-   * @returns {number} The value for grid-column-start
-   */
   #getStartColumn = (year: number, month: number): number => {
     // Add 1 to get the correct grid-column-start value.
     // The value should not be 0 for the grid to display correctly.
     return this.#dateUtil.toMondayBasedDayOfWeek(getFirstDayOfMonth(year, month)) + 1
   }
 
-  /**
-   * Determine if the day starts the month. Returns the value for grid-column-start if the day starts the month,
-   * otherwise returns undefined.
-   * @param {number} index The index of the day element.
-   * @param {number} startColumn The value for grid-column-start.
-   * @returns {number | undefined} The startColumn value if the day is the month start day.
-   */
-  isStartDay = (index: number, startColumn: number): number | undefined => {
+  #isStartDay = (index: number, startColumn: number): number | undefined => {
     return index === 0 ? startColumn : undefined
   }
 
@@ -48,7 +35,11 @@ export class Month implements m.ClassComponent<MonthAttrs> {
   #displayDays ({ tasks, year, month, actions, info }: MonthAttrs) {
     const days = getMonthDays(year, month)
     const startColumn = this.#getStartColumn(year, month)
-    return days.map((day, i) => this.#displayDay(day, this.isStartDay(i, startColumn), { tasks, year, month, actions, info }))
+    return days.map((day, i) => this.#displayDay(
+      day,
+      this.#isStartDay(i, startColumn),
+      { tasks, year, month, actions, info },
+    ))
   }
 
   #displayDay (day: number, isStartDay: number | undefined, { tasks, year, month, actions, info }: MonthAttrs) {
