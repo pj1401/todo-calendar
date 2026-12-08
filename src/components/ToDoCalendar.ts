@@ -69,7 +69,7 @@ export class ToDoCalendar implements m.ClassComponent<ToDoCalendarAttrs> {
 
   #displayDeleteModal (deleteAll: TaskRepository['deleteAll']) {
     return this.#showDeleteModal && m(Modal, {
-      message: 'Delete all tasks?',
+      message: 'Delete all ToDos?',
       confirmBtnText: 'Delete All',
       onConfirm: () => {
         deleteAll()
