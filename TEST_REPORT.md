@@ -32,14 +32,6 @@ One way to control the environment is to inject the desired date into the `Calen
 
 ## Test Results
 
-**Example** (shows what filled-in rows can look like – remove this example table before
-submitting):
-
-| Test case                            | Requirement | Input                                                     | Expected outcome                                                   | Actual outcome                                                               |
-| ------------------------------------ | ----------- | --------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| Show temperature chart for a city    | R1          | Selected "Växjö" in the city list and clicked "Show".     | A bar chart of the last seven days' temperatures for Växjö.         | ✅ As expected.                                                              |
-| Unknown city name                    | R3          | Typed "Atlantis" in the search field and pressed Enter.   | A clear message that the city wasn't found; no chart is drawn.      | ❌ An empty chart was drawn – fixed, the message is now shown instead.       |
-
 **Your test results:**
 
 | Test case | Requirement | Input | Expected outcome | Actual outcome |
