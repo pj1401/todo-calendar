@@ -28,7 +28,7 @@ All test steps are in the linked issues.
 The hardest thing about the tests is to consider the the time the tests are run. The calendar shows the current month by default.
 In `TC-FR2.1` I wrote that the date should be set to `2026-12-23`. But if the tester runs the test in the future they might have to go back many months to see the added task.
 I'm considering changing the test step to setting the date to, for example, `tomorrow` or `two weeks from now`.
-One way to control the environment is to inject the desired date into the `Calendar` component, but I think that would be too much setup for this project.
+One way to control the environment is to inject the desired date into the `Calendar` component, but I don't know how to set that up in production.
 
 ## Test Results
 
