@@ -44,11 +44,9 @@ submitting):
 
 | Test case | Requirement | Input | Expected outcome | Actual outcome |
 | --------- | ----------- | ----- | ---------------- | -------------- |
-|           |             |       |                  |                |
-|           |             |       |                  |                |
-|           |             |       |                  |                |
-|           |             |       |                  |                |
-|           |             |       |                  |                |
+| TC-FR1.1 | FR-1 | Entered "Book dentist appointment" into the text input and clicked "Done". | "Book dentist appointment" is added to the list of tasks. | ✅ As expected. |
+| TC-FR2.1 | FR-2 | Entered "Dentist appointment" into the text input, set the date input to 23/12/2026, and clicked "Done". | The task is added to the list of tasks on 23 December 2026. | ✅ As expected. |
+| TC-FR3.1 | FR-3 | Clicked "..." next to "Book dentist appointment" and clicked "Delete" in the opened window. | The task disappears from the list of tasks. | ✅ As expected. |
 
 ## Known Issues in Third-Party Modules
 
@@ -57,6 +55,7 @@ show up, and how you handled them (e.g. a workaround, or a link to an issue you 
 module's repository). Write "None found" if there weren't any.*
 
 Answer:
+None found
 
 [#8]: https://github.com/pj1401/todo-calendar/issues/8
 [#9]: https://github.com/pj1401/todo-calendar/issues/9
